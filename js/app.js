@@ -227,37 +227,36 @@ updateActiveNavigation();
 
 function duplicatePartnerTrack() {
 
-    const track =
-        document.querySelector(".partner-track");
+    document.querySelectorAll(".partner-track").forEach(track => {
 
-    if (!track ||
-        track.dataset.cloned === "true"
-    ) {
+        if (track.dataset.cloned === "true") {
 
-        return;
+            return;
 
-    }
+        }
 
-    const cards =
-        Array.from(
-            track.children
-        );
+        const cards =
+            Array.from(
+                track.children
+            );
 
-    cards.forEach(card => {
+        cards.forEach(card => {
 
-        const clone =
-            card.cloneNode(true);
+            const clone =
+                card.cloneNode(true);
 
-        clone.setAttribute(
-            "aria-hidden",
-            "true"
-        );
+            clone.setAttribute(
+                "aria-hidden",
+                "true"
+            );
 
-        track.appendChild(clone);
+            track.appendChild(clone);
+
+        });
+
+        track.dataset.cloned = "true";
 
     });
-
-    track.dataset.cloned = "true";
 
 }
 

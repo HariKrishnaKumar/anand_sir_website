@@ -690,6 +690,9 @@
     .partner-carousel {
         position: relative;
         overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
     }
     
     .partner-carousel::before,
@@ -717,6 +720,10 @@
         display: flex;
         width: max-content;
         animation: partnerScroll 42s linear infinite;
+    }
+    
+    .partner-track--reverse {
+        animation-direction: reverse;
     }
     
     .partner-carousel:hover .partner-track {
