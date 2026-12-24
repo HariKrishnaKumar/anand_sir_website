@@ -1,11 +1,3 @@
-/* =====================================
-   LOADER
-===================================== */
-
-// Hide the loader as soon as the DOM is parsed — not on window "load",
-// which waits for every image and the hero video and blocks the whole
-// page behind a black screen. A short fade keeps the look identical.
-
 function hideLoader() {
 
     const loader = document.querySelector(".loader");
@@ -271,6 +263,12 @@ const revealElements = document.querySelectorAll(
     ".about, .services, .partners, .why-yajurvedh, .advantage, .why-what, .contact, .stat-card, .service-card, .adv-card"
 );
 
+revealElements.forEach(item => {
+
+    item.classList.add("reveal-item");
+
+});
+
 function revealOnScroll() {
 
     revealElements.forEach(item => {
@@ -283,25 +281,13 @@ function revealOnScroll() {
 
         if (top < windowHeight - 100) {
 
-            item.style.opacity = "1";
-            item.style.transform =
-                "translateY(0)";
+            item.classList.add("is-visible");
 
         }
 
     });
 
 }
-
-revealElements.forEach(item => {
-
-    item.style.opacity = "0";
-    item.style.transform =
-        "translateY(60px)";
-    item.style.transition =
-        "all .8s ease";
-
-});
 
 window.addEventListener(
     "scroll",
@@ -570,7 +556,7 @@ Start with 720p (fast, good quality). If the screen is large,
 gradually upgrade to 1080p. Never goes below 720p.
 */
 
-(function () {
+(function() {
 
     const video = document.getElementById("heroVideo");
 
@@ -600,7 +586,7 @@ gradually upgrade to 1080p. Never goes below 720p.
 
             try { video.currentTime = time; } catch (e) { /* ignore */ }
 
-            video.play().catch(function () { /* autoplay policy */ });
+            video.play().catch(function() { /* autoplay policy */ });
         }, { once: false });
     }
 
@@ -611,7 +597,7 @@ gradually upgrade to 1080p. Never goes below 720p.
     applyTier();
 
     let resizeTimer;
-    window.addEventListener("resize", function () {
+    window.addEventListener("resize", function() {
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(applyTier, 300);
     });
