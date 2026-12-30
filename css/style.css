@@ -1220,12 +1220,36 @@
         transition: transform .2s ease, box-shadow .2s ease;
     }
     
-    .floating-contact__btn--call {
-        background: #176B50;
+    .floating-contact__btn--call,
+    .floating-contact__btn--call:visited,
+    .floating-contact__btn--call:hover,
+    .floating-contact__btn--call:active,
+    .floating-contact__btn--call:focus-visible {
+        background: #fff;
+        color: #176B50;
     }
     
     .floating-contact__btn--whatsapp {
         background: #25D366;
+    }
+    
+    @media(max-width:768px) {
+        .floating-contact__item {
+            width: 31px;
+            height: 31px;
+        }
+        .floating-contact__btn {
+            width: 31px;
+            height: 31px;
+        }
+        .floating-contact__btn--call svg {
+            width: 14px;
+            height: 14px;
+        }
+        .floating-contact__btn--whatsapp svg {
+            width: 16px;
+            height: 16px;
+        }
     }
     
     .floating-contact__btn:hover {
@@ -1283,6 +1307,10 @@
         transform: scale(0);
         pointer-events: none;
         animation: floatingContactRipple .45s ease-out forwards;
+    }
+    
+    .floating-contact__btn--call .floating-contact__ripple {
+        background: rgba(23, 107, 80, .45);
     }
     
     @keyframes floatingContactRipple {
