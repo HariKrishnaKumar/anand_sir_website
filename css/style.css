@@ -1184,7 +1184,7 @@
     }
     
     .floating-contact__item--call .floating-contact__ring {
-        border-color: rgba(74, 222, 128, 0.9);
+        border-color: rgba(255, 255, 255, 0.9);
     }
     
     .floating-contact__item--whatsapp .floating-contact__ring {
@@ -1309,7 +1309,10 @@
         animation: floatingContactRipple .45s ease-out forwards;
     }
     
-    .floating-contact__btn--call .floating-contact__ripple,
+    .floating-contact__btn--call .floating-contact__ripple {
+        background: rgba(255, 255, 255, .75);
+    }
+    
     .floating-contact__btn--whatsapp .floating-contact__ripple {
         background: rgba(74, 222, 128, .75);
     }
