@@ -533,6 +533,48 @@ document.querySelectorAll(
 
 
 /* =====================================
+   FLOATING CONTACT RIPPLE
+===================================== */
+
+document.querySelectorAll(".floating-contact__btn").forEach(button => {
+
+    button.addEventListener("click", event => {
+
+        if (
+            window.matchMedia &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+            return;
+        }
+
+        const layer =
+            button.querySelector(".floating-contact__ripple-layer") || button;
+
+        const rect = button.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const ripple = document.createElement("span");
+
+        ripple.className = "floating-contact__ripple";
+        ripple.style.width = size + "px";
+        ripple.style.height = size + "px";
+
+        // Keyboard-triggered clicks have no pointer coordinates: ripple from center.
+        const hasPointer = event.detail > 0;
+        const x = hasPointer ? event.clientX - rect.left : rect.width / 2;
+        const y = hasPointer ? event.clientY - rect.top : rect.height / 2;
+
+        ripple.style.left = (x - size / 2) + "px";
+        ripple.style.top = (y - size / 2) + "px";
+
+        layer.appendChild(ripple);
+        ripple.addEventListener("animationend", () => ripple.remove());
+
+    });
+
+});
+
+
+/* =====================================
    CURRENT YEAR FOOTER
 ===================================== */
 

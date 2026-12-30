@@ -1150,6 +1150,176 @@
         font-size: 2.2rem;
     }
     /* ===================================
+   FLOATING CONTACT
+=================================== */
+    
+    .floating-contact {
+        position: fixed;
+        right: calc(18px + env(safe-area-inset-right));
+        bottom: calc(20px + env(safe-area-inset-bottom));
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        z-index: 900;
+    }
+    
+    .floating-contact__item {
+        position: relative;
+        width: 48px;
+        height: 48px;
+        display: grid;
+        place-items: center;
+    }
+    
+    .floating-contact__ring {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 2px solid transparent;
+        pointer-events: none;
+        opacity: 0;
+        z-index: -1;
+        transform-origin: center;
+        animation: floatingContactRing 2.5s ease-out infinite;
+    }
+    
+    .floating-contact__item--call .floating-contact__ring {
+        border-color: rgba(23, 107, 80, 0.45);
+    }
+    
+    .floating-contact__item--whatsapp .floating-contact__ring {
+        border-color: rgba(37, 211, 102, 0.45);
+    }
+    
+    .floating-contact__ring--delayed {
+        animation-delay: 1.25s;
+    }
+    
+    @keyframes floatingContactRing {
+        0% {
+            transform: scale(1);
+            opacity: .5;
+        }
+        100% {
+            transform: scale(2.2);
+            opacity: 0;
+        }
+    }
+    
+    .floating-contact__btn {
+        position: relative;
+        z-index: 1;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        text-decoration: none;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, .28);
+        transition: transform .2s ease, box-shadow .2s ease;
+    }
+    
+    .floating-contact__btn--call {
+        background: #176B50;
+    }
+    
+    .floating-contact__btn--whatsapp {
+        background: #25D366;
+    }
+    
+    .floating-contact__btn:hover {
+        transform: translateY(-2px) scale(1.06);
+        box-shadow: 0 10px 22px rgba(0, 0, 0, .38);
+    }
+    
+    .floating-contact__btn:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 3px;
+        transform: translateY(-2px) scale(1.06);
+        box-shadow: 0 10px 22px rgba(0, 0, 0, .38);
+    }
+    
+    .floating-contact__btn::after {
+        content: attr(data-tooltip);
+        position: absolute;
+        right: calc(100% + 12px);
+        top: 50%;
+        transform: translateY(-50%) translateX(4px);
+        padding: 6px 12px;
+        border-radius: 6px;
+        background: rgba(11, 15, 20, .92);
+        border: 1px solid rgba(255, 255, 255, .1);
+        color: #fff;
+        font-size: .78rem;
+        line-height: 1.2;
+        white-space: nowrap;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, .25);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity .2s ease, transform .2s ease, visibility .2s;
+    }
+    
+    .floating-contact__btn:hover::after,
+    .floating-contact__btn:focus-visible::after {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(-50%) translateX(0);
+    }
+    
+    .floating-contact__ripple-layer {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        overflow: hidden;
+        pointer-events: none;
+    }
+    
+    .floating-contact__ripple {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .45);
+        transform: scale(0);
+        pointer-events: none;
+        animation: floatingContactRipple .45s ease-out forwards;
+    }
+    
+    @keyframes floatingContactRipple {
+        0% {
+            transform: scale(0);
+            opacity: .55;
+        }
+        100% {
+            transform: scale(2.2);
+            opacity: 0;
+        }
+    }
+    
+    @media (hover: none) {
+        .floating-contact__btn::after {
+            display: none;
+        }
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+        .floating-contact__btn,
+        .floating-contact__btn::after {
+            transition: none;
+        }
+        .floating-contact__btn:hover,
+        .floating-contact__btn:focus-visible {
+            transform: none;
+        }
+        .floating-contact__ripple {
+            display: none;
+        }
+        .floating-contact__ring {
+            animation: none;
+            display: none;
+        }
+    }
+    /* ===================================
    HERO BASE OVERRIDES
 =================================== */
     
